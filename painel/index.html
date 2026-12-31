@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel | Almo Advogados</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../img/marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/painel.css">
+</head>
+<body>
+<main class="porta" id="porta" hidden>
+  <div class="porta__foto"></div>
+  <div class="porta__dentro">
+    <a class="marca" href="../">Almo Advogados</a>
+    <h1>Área do administrador</h1>
+    <div id="porta-demo" hidden>
+      <p>Esta é uma demonstração do painel. O que você cadastrar fica só neste navegador e não é enviado a ninguém.</p>
+      <p>Use arquivos de teste. Quando o banco de dados for ligado, a entrada será por e-mail e senha.</p>
+      <button class="botao botao--azul" id="abrir-demo" type="button">Abrir demonstração</button>
+    </div>
+    <form id="porta-login" hidden>
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="botao botao--azul">Entrar</button>
+      <button class="simples" type="button" id="esqueci">Esqueci minha senha</button>
+      <p class="aviso" role="status"></p>
+    </form>
+    <form id="porta-nova" hidden>
+      <div class="campo"><label for="nova">Nova senha</label><input id="nova" type="password" autocomplete="new-password" minlength="10" required><small>Pelo menos 10 caracteres.</small></div>
+      <button class="botao botao--azul">Salvar nova senha</button>
+      <p class="aviso" role="status"></p>
+    </form>
+    <a class="elo" href="../">Voltar ao site</a>
+  </div>
+</main>
+
+<div class="painel" id="painel" hidden>
+  <header class="lado">
+    <a class="marca" href="../">Almo Advogados</a>
+    <nav aria-label="Painel">
+      <a href="#mensagens">Mensagens <b id="novas" hidden></b></a>
+      <a href="#documentos">Documentos</a>
+      <a href="#textos">Textos do site</a>
+      <a href="#contatos">Contatos</a>
+    </nav>
+    <div class="lado__fim"><a href="../" target="_blank" rel="noopener">Ver o site</a><button type="button" id="sair">Sair</button></div>
+  </header>
+  <main class="area">
+    <p class="faixa" id="faixa" hidden>Demonstração: tudo fica só neste navegador. Não use documentos reais.</p>
+
+    <section data-tela="mensagens" hidden>
+      <h1>Mensagens</h1>
+      <div class="filtros" role="group" aria-label="Filtrar mensagens">
+        <button type="button" data-filtro="abertas" aria-pressed="true">Em aberto</button>
+        <button type="button" data-filtro="arquivada" aria-pressed="false">Arquivadas</button>
+      </div>
+      <div id="lista-mensagens" class="lista"></div>
+    </section>
+
+    <section data-tela="documentos" hidden>
+      <h1>Documentos</h1>
+      <form id="envio" class="envio">
+        <div class="campo"><label for="pasta">Pasta</label><input id="pasta" list="pastas" maxlength="80" placeholder="Ex.: Contratos" autocomplete="off"><datalist id="pastas"></datalist></div>
+        <label class="solta" id="solta"><input type="file" id="arquivos" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"><strong>Escolher arquivos</strong><span>ou arraste para cá. PDF, Word, Excel, JPG ou PNG até 25 MB.</span></label>
+      </form>
+      <div class="busca"><div class="campo"><label for="procura">Procurar documento</label><input id="procura" type="search" placeholder="Nome ou pasta"></div></div>
+      <div id="lista-documentos" class="lista"></div>
+    </section>
+
+    <section data-tela="textos" hidden>
+      <h1>Textos do site</h1>
+      <p class="guia">Campo vazio mantém o texto original do site.</p>
+      <form class="editor" id="form-textos"></form>
+    </section>
+
+    <section data-tela="contatos" hidden>
+      <h1>Contatos</h1>
+      <p class="guia">E-mail e LinkedIn só aparecem no site depois de preenchidos.</p>
+      <form class="editor" id="form-contatos"></form>
+    </section>
+  </main>
+</div>
+
+<dialog id="confirma" aria-labelledby="confirma-texto"><p id="confirma-texto"></p><div><button class="botao" value="nao" type="button">Cancelar</button><button class="botao botao--perigo" value="sim" type="button">Excluir</button></div></dialog>
+<div id="recado" role="status" aria-live="polite"></div>
+<script src="../js/config.js"></script><script src="../js/dados.js"></script><script src="../js/painel.js"></script>
+</body>
+</html>
