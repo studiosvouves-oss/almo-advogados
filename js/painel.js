@@ -161,7 +161,7 @@
   async function verContatos() {
     const [base, atual] = await Promise.all([lerOriginais(), dados.conteudo()]);
     editor($('#form-contatos'), [['Como falar com o escritório', [
-      ['contato.whatsapp', 'WhatsApp com DDD', false, 'tel'], ['contato.email', 'E-mail', false, 'email'],
+      ['contato.nome', 'Nome para contato'], ['contato.whatsapp', 'WhatsApp com DDD', false, 'tel'], ['contato.email', 'E-mail', false, 'email'],
       ['contato.endereco', 'Endereço', true], ['contato.linkedin', 'Link do LinkedIn', false, 'url']]]],
       atual || {}, base, { 'contato.whatsapp': '+55 61 9536-7979', 'contato.email': 'contato@seudominio.adv.br', 'contato.linkedin': 'https://www.linkedin.com/company/…' });
   }
