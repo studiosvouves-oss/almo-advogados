@@ -9,7 +9,7 @@
 
 .painel{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100svh}
 .lado{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;background:var(--noite);color:#C9CCD1;padding:2rem 1.5rem}
-.lado .marca{color:var(--marfim)}
+.lado .marca{color:var(--marfim);--filete:var(--areia);width:190px}
 .lado nav{display:grid;margin-top:2.5rem}
 .lado nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 .9rem;text-decoration:none;border-radius:2px}
 .lado nav a:hover{background:rgba(255,255,255,.06)}

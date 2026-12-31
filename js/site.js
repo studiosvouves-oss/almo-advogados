@@ -19,7 +19,7 @@
       for (let i = j - 1; i >= 0; i--) {
         const w = mede(i, j); if (w > larg && j - i > 1) break;
         const fim = j === n, so = j - i === 1, vazio = Math.max(0, 1 - w / larg);
-        let c = custo[i] + .12 + (fim && !titulo ? 0 : vazio * vazio * 2);
+        let c = custo[i] + .12 + vazio * vazio * (fim ? titulo ? .8 : 0 : 2);
         if (so) c += e.tagName === 'H3' ? (i ? 1 : 1.4) : fim ? 2 : 1.4;
         if (!fim && CURTA.test(p[j - 1])) c += 1.6;
         if (!fim && !so && /[.!?]$/.test(p[j - 2])) c += 1.2;
@@ -29,12 +29,16 @@
     const linhas = []; for (let j = n; j > 0; j = volta[j]) linhas.unshift(p.slice(volta[j], j).join(' '));
     e.replaceChildren(...linhas.flatMap((l, k) => k ? [' ', document.createElement('br'), l] : [l]));
   }
-  const escrever = (e, t) => { original.set(e, t.trim()); quebrar(e); };
-  const pronto = document.fonts.ready.then(() => {
+  /* o filete da abertura tem a largura do título, como na marca */
+  const filete = () => { const h = $('.hero h1'), r = document.createRange(); r.selectNodeContents(h); h.parentElement.style.setProperty('--titulo', Math.ceil(r.getBoundingClientRect().width) + 'px'); };
+  const escrever = (e, t) => { original.set(e, t.trim()); quebrar(e); if (e.matches('.hero h1')) filete(); };
+  const fontes = Promise.all(['500 1em "Cormorant Garamond"', '400 1em Inter'].map(f => document.fonts.load(f))).catch(() => {});
+  const pronto = fontes.then(() => document.fonts.ready).then(() => {
     $$('main :is(h1,h2,h3,p,dt,dd):not(.aviso)').forEach(e => e.children.length || original.has(e) || escrever(e, e.textContent));
+    original.forEach((_, e) => quebrar(e)); filete();
   });
   let antes = innerWidth, espera;
-  addEventListener('resize', () => { if (innerWidth === antes) return; antes = innerWidth; clearTimeout(espera); espera = setTimeout(() => original.forEach((_, e) => quebrar(e)), 80); });
+  addEventListener('resize', () => { if (innerWidth === antes) return; antes = innerWidth; clearTimeout(espera); espera = setTimeout(() => { original.forEach((_, e) => quebrar(e)); filete(); }, 80); });
 
   /* topo e menu */
   const topo = $('#topo'), abre = $('.abre-menu');

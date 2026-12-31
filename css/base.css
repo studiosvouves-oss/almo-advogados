@@ -12,7 +12,7 @@ body{margin:0;background:var(--marfim);color:var(--texto);font:400 1rem/1.65 var
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--serifa);font-weight:400;color:var(--noite);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{font-family:var(--serifa);font-weight:500;color:var(--noite);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 p,dd{text-wrap:pretty}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -20,7 +20,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
 ::selection{background:var(--marinho);color:var(--marfim)}
 .largura{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,5rem)}
-.marca{font:500 1.5rem/1 var(--serifa);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.marca{--filete:var(--ouro);display:block;flex:none;width:clamp(180px,17vw,232px);color:var(--noite)}
+.marca svg{display:block;width:100%;aspect-ratio:1630/176}
+.marca--principal{width:190px}.marca--principal svg{aspect-ratio:800/356}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.75rem;border:1px solid transparent;border-radius:2px;font-weight:500;font-size:.95rem;line-height:1.25;text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
 .botao--ouro{background:var(--areia);color:var(--noite)}.botao--ouro:hover{background:var(--marfim)}
 .botao--azul{background:var(--noite);color:var(--marfim)}.botao--azul:hover{background:var(--marinho)}
