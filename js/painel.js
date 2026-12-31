@@ -151,8 +151,9 @@
   async function verTextos() {
     const [base, atual] = await Promise.all([lerOriginais(), dados.conteudo()]);
     editor($('#form-textos'), [
-      ['Abertura', [['hero.titulo', 'Título'], ['hero.apoio', 'Linha de apoio', true], ['hero.detalhe', 'Detalhe', true]]],
+      ['Abertura', [['hero.titulo', 'Título'], ['hero.detalhe', 'Detalhe', true]]],
       ['Apresentação', [['manifesto.titulo', 'Frase principal'], ['manifesto.texto', 'Texto', true]]],
+      ['Áreas de atuação', [['atuacao.apoio', 'Frase ao lado do título', true]]],
       ...[0, 1, 2, 3, 4].map(i => ['Área: ' + base[`areas.${i}.titulo`], [[`areas.${i}.titulo`, 'Nome da área'], [`areas.${i}.texto`, 'Descrição', true]]]),
       ['Escritório', [['escritorio.titulo', 'Título'], ['escritorio.texto', 'Texto', true]]],
     ], atual || {}, base);
