@@ -84,7 +84,7 @@ section h2{font-size:clamp(2.1rem,4vw,3.5rem)}
 .contato__grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2.5rem,7vw,7rem)}
 .contato__dados{display:flex;flex-direction:column}
 .contato h2{font-size:clamp(1.9rem,3.1vw,2.75rem)}
-.contato__foto{flex:1 1 200px;min-height:200px;height:0;width:100%;object-fit:cover;object-position:60% 60%;margin-top:2.25rem}
+.contato__foto{flex:1 1 200px;min-height:200px;height:0;width:100%;object-fit:cover;object-position:42% 45%;margin-top:2.25rem}
 .contato__dados dl{margin-top:2rem;display:grid;gap:1.25rem}
 .contato__dados dt{font-size:.9rem;color:#566070}
 .contato__dados dd{font-size:1.15rem;color:var(--noite);white-space:pre-line;overflow-wrap:anywhere}
@@ -99,6 +99,11 @@ section h2{font-size:clamp(2.1rem,4vw,3.5rem)}
 .rodape{position:relative;overflow:hidden;background:var(--noite);color:#C9CCD1;padding-block:clamp(3rem,6vw,5rem);font-size:.9rem}
 .rodape__a{position:absolute;right:-3vw;top:18%;width:min(46vw,620px);aspect-ratio:190.85/200;color:var(--marinho);--filete:transparent}
 .rodape__linha{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 2.5rem}
+.rodape__base{align-items:center;margin-top:clamp(2rem,4vw,3rem)}
+.credito{display:inline-flex;align-items:center;gap:.9rem;min-height:44px;color:inherit;text-decoration:none;opacity:.8;transition:opacity .2s}
+.credito:hover,.credito:focus-visible{opacity:1}
+.credito b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--marfim)}
+.credito img{height:2rem;width:auto}
 .rodape .marca{color:var(--marfim);--filete:var(--areia)}
 .rodape nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
 .rodape nav a{text-decoration:none;padding:.6rem 0}.rodape__linha>nav{margin-bottom:-.6rem}.rodape nav a:hover{color:var(--areia)}
@@ -151,5 +156,5 @@ section h2{font-size:clamp(2.1rem,4vw,3.5rem)}
   .metodo::before{background:linear-gradient(180deg,rgba(15,23,34,.55),var(--noite) 44%)}
   .ficha{grid-template-columns:1fr}
   .ficha__fim .botao{width:100%}
-  .rodape__linha{flex-direction:column;align-items:flex-start;gap:.9rem}.rodape__linha>nav{margin:1.25rem 0 0}
+  .rodape__linha{flex-direction:column;align-items:flex-start;gap:.9rem}.rodape__linha>nav{margin:1.25rem 0 0}.rodape__base{margin-top:1.5rem}
 }
