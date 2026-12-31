@@ -18,7 +18,7 @@ section h2{font-size:clamp(2.1rem,4vw,3.5rem)}
 
 /* abertura */
 .hero{position:relative;display:flex;align-items:flex-end;min-height:min(100svh,900px);background:var(--noite);color:var(--marfim);overflow:hidden;isolation:isolate}
-.hero__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 42%;z-index:-2}
+.hero__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 40%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,23,34,.96) 0,rgba(15,23,34,.88) 34%,rgba(15,23,34,.3) 66%,rgba(15,23,34,.08)),linear-gradient(180deg,rgba(15,23,34,.65),transparent 22%)}
 .hero__texto{padding-block:9rem clamp(3.5rem,8vh,6rem)}
 .hero h1{color:var(--marfim);font-size:clamp(2.7rem,6vw,5.4rem);line-height:1.02;max-width:13.5em;letter-spacing:-.02em}
@@ -136,7 +136,7 @@ section h2{font-size:clamp(2.1rem,4vw,3.5rem)}
 }
 @media (max-width:700px){
   .hero{min-height:100svh}
-  .hero__foto{height:66%;object-position:50% 30%}
+  .hero__foto{height:66%;object-position:0 40%}
   .hero::before{background:linear-gradient(180deg,rgba(15,23,34,.7),rgba(15,23,34,.05) 22%,rgba(15,23,34,.3) 38%,var(--noite) 64%)}
   .hero__texto{padding-block:16rem 2.5rem}
   .hero__acoes .botao{width:100%}
